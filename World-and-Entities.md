@@ -30,3 +30,19 @@ object Example with ECScalaDSL {
 }
 ```
 
+### Getting a view on a world
+Views are basically a way to iterate over the entities contained in a world. A view has to specify the `CList` of components required by an entity that will be included in the view, _e.g._
+```scala
+object Example with ECScalaDSL {
+  val world = World()
+  val entity1 = world hasAn entity withComponent Position(1, 1)
+  val entity2 = world hasAn entity withComponent Color(255, 0, 0)
+  val view = world.getView[Position &: CNil]
+  // view contains entity1 since it has a Position component
+  // it does not contain entity2 since it does not have a Position component
+  val emptyView = world.getView[Position &: Color &: CNil]
+  // emptyView is an empty iterator since no component has both a Position
+  // and Color component
+}
+```
+
