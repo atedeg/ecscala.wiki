@@ -1,4 +1,4 @@
-A `World` can be considered as an Entities' container. To create a `World` you can simply:
+A `World` is an Entities container. To create a `World` you can simply write:
 ```scala
 object Main extends App with ECScalaDSL {
   val world = World()
@@ -14,7 +14,7 @@ object Main extends App with ECScalaDSL {
 }
 ```
 
-Entities can also be removed from the `World` where they belong:
+Entities can also be removed from the `World` they belong to:
 ```scala
 object Main extends App with ECScalaDSL {
   val world = World()
