@@ -45,4 +45,21 @@ object Example with ECScalaDSL {
   // and Color component
 }
 ```
-
+To get a view you can write:
+```scala
+object Example with ECScalaDSL {
+  val world = World()
+  val view = getView[Position &: Color &: CNil] from world
+  // or world.getView[Position &: Color &: CNil]
+}
+```
+Views can also specify components that must not belong to entities they iterate over (in that case they are called ExcludingViews):
+```scala
+object Example with ECScalaDSL {
+  val world = World()
+  val view = getView[Position &: CNil].excluding[Color &: CNil] from world
+  // or world.getView[Position &: CNil, Color &: CNil]
+  // The view will iterate over all entities that have the Position component
+  // and DO NOT have the Color component
+}
+```
