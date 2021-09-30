@@ -1,16 +1,14 @@
-A `Component` describes an `Entity`'s property.
-A `Component` is simply a `case class` extending the `Component` trait:
-
+### Defining custom components
+A component is simply a case class extending the `Component` trait, _e.g._
 ```scala
 case class Position(x: Double, y: Double) extends Component
+case class Color(r: Int, g: Int, b: Int) extends Component
 ```
 
-Once you have a `Component` you can add it to an `Entity` by writing:
+### Adding components to entities
+Once you have a component you can add it to an entity by writing:
 ```scala
-import dev.atedeg.ecscala.given
-case class Position(x: Double, y: Double) extends Component
-
-object Main extends App with ECScalaDSL {
+object Example with ECScalaDSL {
   val world = World()
   val addedEntity = world hasAn entity withComponent Position(1, 1)
   // or addedEntity addComponent Position(1, 1)
@@ -20,14 +18,48 @@ object Main extends App with ECScalaDSL {
 
 To add more components at once you can write:
 ```scala
-case class Position(x: Double, y: Double) extends Component
-case class Velocity(vx: Double, vy: Double) extends Component
-
-object Main extends App with ECScalaDSL {
+object Example with ECScalaDSL {
   val world = World()
-  val addedEntity = world hasAn entity withComponents (Position(1, 1) &: Velocity(1, 1))
+  val addedEntity = world hasAn entity withComponents (Position(1, 1) &: Color(255, 0, 0))
+}
+```
+The `&:` is used to build a `CList` (_i.e._ a list of `Component`s). To learn more about `CList`s, read [here](CList).
+
+At any given time, a `Component` must be in at most one `Entity`: trying to assign the same `Component` to more than one `Entity` will result in a runtime error:
+```scala
+val position = Position(1, 1)
+entity1 += position
+entity2 += position // Error
+```
+
+In addition, an `Entity` can have at most one `Component` per type: 
+```scala
+entity += Position(1, 1)
+entity += Position(10, 10) // Overrides the previously added component
+entity getComponent[Position] // -> Position(10, 10)
+```
+
+### Removing components from entities
+
+In order to remove a component assigned to an entity you can write:
+```scala
+object Example with ECScalaDSL {
+  val world = World()
+  val position = Position(1, 1)
+  val addedEntity = world hasAn entity withComponent position
+  remove[Position] from addedEntity
+  // or remove (position) from addedEntity
+  // or addedEntity -= position
+  // or addedEntity.removeComponent(position)
+  // or addedEntity.removeComponent[Position]
 }
 ```
 
-The `&:` is used to build a `CList` (_i.e._ a list of `Component`s). To learn more about `CList`s, read [here](CList).
 
+### Getting components from entities
+To get a specific component from an entity you can use `getComponent` which will return an `Option` with the component of the specified type:
+```scala
+entity += Position(1, 1)
+entity getComponent[Position] // Some(Position(1, 1))
+entity getComponent[Velocity] // None
+```
