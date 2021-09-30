@@ -5,7 +5,7 @@ object Example with ECScalaDSL {
 }
 ```
 
-Once you have a `World` you can add an `Entity` to it by:
+Once you have a `World` you can add an `Entity` to it with the following syntax:
 ```scala
 object Example with ECScalaDSL {
   val world = World()
