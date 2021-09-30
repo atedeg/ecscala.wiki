@@ -19,7 +19,7 @@ Entities can also be removed from the `World` they belong to:
 object Example with ECScalaDSL {
   val world = World()
   val addedEntity = world hasAn entity
-  remove addedEntity from world
+  remove (addedEntity) from world
   // or world removeEntity addedEntity
   // or world -= addedEntity
 }
