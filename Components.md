@@ -23,9 +23,9 @@ object Example with ECScalaDSL {
   val addedEntity = world hasAn entity withComponents (Position(1, 1) &: Color(255, 0, 0))
 }
 ```
-The `&:` is used to build a `CList` (_i.e._ a list of `Component`s). To learn more about `CList`s, read [here](CList).
+The `&:` is used to build a `CList` (_i.e._ a list of components). To learn more about `CList`s, read [here](CList).
 
-At any given time, a `Component` must be in at most one `Entity`: trying to assign the same `Component` to more than one `Entity` will result in a runtime error:
+At any given time, a component must be assigned to at most one entity: trying to assign the same component to more than one entity will result in a runtime error:
 ```scala
 val position = Position(1, 1)
 entity1 += position
@@ -40,7 +40,6 @@ entity getComponent[Position] // -> Position(10, 10)
 ```
 
 ### Removing components from entities
-
 In order to remove a component assigned to an entity you can write:
 ```scala
 object Example with ECScalaDSL {
