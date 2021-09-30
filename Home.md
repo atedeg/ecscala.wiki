@@ -1,4 +1,4 @@
-Welcome to the ecscala wiki!
+Welcome to the ECScala wiki!
 
 ### Getting started
 To use ECScala in your project, you can add it to your `sbt` dependencies:
