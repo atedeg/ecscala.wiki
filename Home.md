@@ -1,4 +1,5 @@
 Welcome to the ECScala wiki!
+
 ECScala is an ECS framework written in Scala, if you have no idea what ECS is, Skypjack's [ECS Back and Forth](https://skypjack.github.io/2019-02-14-ecs-baf-part-1/) blog posts are a great place to start!
 
 ### Getting started
