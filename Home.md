@@ -1,4 +1,5 @@
 Welcome to the ECScala wiki!
+ECScala is a Scala ECS framework. If you have no idea what ECS is, Wikipedia[Wikipedia](https://en.wikipedia.org/wiki/Entity_component_system) can be a great place to start! You can also read the excellent [ECS Back and Forth](https://skypjack.github.io/2019-02-14-ecs-baf-part-1/) blog posts by Skypjack.
 
 ### Getting started
 To use ECScala in your project, you can add it to your `sbt` dependencies:
