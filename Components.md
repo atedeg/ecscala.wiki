@@ -8,6 +8,8 @@ case class Color(r: Int, g: Int, b: Int) extends Component
 ### Adding components to entities
 Once you have a component you can add it to an entity by writing:
 ```scala
+import dev.atedeg.ecscala.given
+
 object Example with ECScalaDSL {
   val world = World()
   val addedEntity = world hasAn entity withComponent Position(1, 1)
@@ -18,6 +20,8 @@ object Example with ECScalaDSL {
 
 To add more components at once you can write:
 ```scala
+import dev.atedeg.ecscala.given
+
 object Example with ECScalaDSL {
   val world = World()
   val addedEntity = world hasAn entity withComponents (Position(1, 1) &: Color(255, 0, 0))
@@ -42,6 +46,8 @@ entity getComponent[Position] // -> Position(10, 10)
 ### Removing components from entities
 In order to remove a component assigned to an entity you can write:
 ```scala
+import dev.atedeg.ecscala.given
+
 object Example with ECScalaDSL {
   val world = World()
   val position = Position(1, 1)
