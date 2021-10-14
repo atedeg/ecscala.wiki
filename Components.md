@@ -23,7 +23,7 @@ object Example with ECScalaDSL {
   val addedEntity = world hasAn entity withComponents (Position(1, 1) &: Color(255, 0, 0))
 }
 ```
-The `&:` is used to build a `CList` (_i.e._ a list of components). To learn more about `CList`s, read [here](CList).
+The `&:` is used to build a `CList` (_i.e._ a list of components).
 
 At any given time, a component must be assigned to at most one entity: trying to assign the same component to more than one entity will result in a runtime error:
 ```scala
