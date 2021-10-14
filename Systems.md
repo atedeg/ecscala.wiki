@@ -23,6 +23,8 @@ An `IteratingSystem` is a wrapper of a `View`; it defines some methods:
 
 To create an `IteratingSystem` you can use a handy builder syntax:
 ```scala
+import dev.atedeg.ecscala.given
+
 val system = System[Position &: Velocity &: CNil]
   .withPrecondition { () => ??? }
   .withBefore { (deltaTime, world, view) => ??? }
@@ -40,6 +42,8 @@ Some things to note:
 Is a wrapper of an `ExcludingView`, building it is very similar to building an `IteratingSystem`, to specify the components' types to 
 exclude you can simply write:
 ```scala
+import dev.atedeg.ecscala.given
+
 val system = System[Position &: Velocity &: CNil].excluding[Mass &: CNil]
   .withPrecondition { () => ??? }
   .withBefore { (deltaTime, world, view) => ??? }
