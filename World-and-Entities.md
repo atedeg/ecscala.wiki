@@ -33,6 +33,8 @@ object Example with ECScalaDSL {
 ### Getting a view on a world
 Views are basically a way to iterate over the entities contained in a world. A view has to specify the `CList` of components required by an entity that will be included in the view, _e.g._
 ```scala
+import dev.atedeg.ecscala.given
+
 object Example with ECScalaDSL {
   val world = World()
   val entity1 = world hasAn entity withComponent Position(1, 1)
@@ -47,6 +49,8 @@ object Example with ECScalaDSL {
 ```
 To get a view you can write:
 ```scala
+import dev.atedeg.ecscala.given
+
 object Example with ECScalaDSL {
   val world = World()
   val view = getView[Position &: Color &: CNil] from world
@@ -55,6 +59,8 @@ object Example with ECScalaDSL {
 ```
 Views can also specify components that must not belong to entities they iterate over (in that case they are called ExcludingViews):
 ```scala
+import dev.atedeg.ecscala.given
+
 object Example with ECScalaDSL {
   val world = World()
   val view = getView[Position &: CNil].excluding[Color &: CNil] from world
